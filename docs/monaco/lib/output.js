@@ -78,6 +78,8 @@ var runCpp = function (Module, ruby, extraArgs) {
     flush();
 };
 exports.typecheck = function (ruby, extraArgs) {
+    console.log("IN THE TYPECHECK FUNCTION");
+    console.log({ extraArgs: extraArgs });
     setTimeout(function () {
         if (sorbet) {
             runCpp(sorbet, ruby, extraArgs);

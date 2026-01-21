@@ -132,13 +132,15 @@ editor.onDidChangeModelContent(function (event) {
     window.location.hash = "#" + encodeURIComponent(contents)
         .replace(/\(/g, '%28')
         .replace(/\)/g, '%29');
-    output_1.typecheck(contents, new URLSearchParams(window.location.search).getAll('arg'));
+    var urlSearchParams = new URLSearchParams(window.location.search).getAll('arg');
+    console.log({ urlSearchParams: urlSearchParams });
+    output_1.typecheck(contents, urlSearchParams);
 });
 output_1.typecheck(editor.getValue(), new URLSearchParams(window.location.search).getAll('arg'));
 // install Monaco language client services
 monaco_languageclient_1.MonacoServices.install(editor);
 function startLanguageServer() {
-    console.log('Starting language server.');
+    console.log('Starting language server -- HELLO.');
     // create the web socket
     var webSocket = createFakeWebSocket();
     // listen when the web socket is opened
@@ -239,5 +241,6 @@ mockServer.on('connection', function (s) {
         sorbet.ccall('lsp', null, ['number', 'string'], [processLSPResponse, message]);
     });
 });
+console.log("INSTANTIATING SORBET");
 instantiateSorbet();
 //# sourceMappingURL=client.js.map

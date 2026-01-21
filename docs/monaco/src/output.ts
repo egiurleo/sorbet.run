@@ -50,6 +50,8 @@ const runCpp = (Module: any, ruby: string, extraArgs: string[]) => {
 };
 
 export const typecheck = (ruby: string, extraArgs: string[]) => {
+  console.log("IN THE TYPECHECK FUNCTION");
+  console.log({extraArgs});
   setTimeout(() => {
     if (sorbet) {
       runCpp(sorbet, ruby, extraArgs)
