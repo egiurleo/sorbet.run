@@ -251,6 +251,9 @@ async function instantiateSorbet() {
 mockServer.on('connection', (s: any) => {
   socket = s;
 
+  let urlSearchParams = new URLSearchParams(window.location.search).getAll('arg');
+  sorbet.ccall('initializeLsp', null, ['string'], [JSON.stringify(urlSearchParams)]);
+
   const processLSPResponse = sorbet.addFunction((arg: any) => {
     const message =
       (typeof sorbet.UTF8ToString == 'function')
